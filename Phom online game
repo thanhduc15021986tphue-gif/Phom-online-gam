@@ -1,0 +1,26 @@
+const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: { origin: "*" }
+});
+
+app.use(express.static("public"));
+
+class Deck {
+  constructor() {
+    this.cards = [];
+    const suits = ["♠","♥","♦","♣"];
+    for (let s of suits) {
+      for (let r=1; r<=13; r++) {
+        this.cards.push({suit:s, rank:r});
+      }
+    }
+  }
+  shuffle() { this.cards.sort(()=>Math.random()-0.5); }
+  draw() { return this.cards.pop(); }
+  deal(players, num=9) {
+    for (let i=
